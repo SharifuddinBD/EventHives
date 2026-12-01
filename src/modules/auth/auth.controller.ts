@@ -26,3 +26,4 @@ export const loginController = async (
     data: result,
   });
 };
+
