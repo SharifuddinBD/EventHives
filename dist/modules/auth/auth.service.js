@@ -1,0 +1,45 @@
+import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
+import { env } from "../../config/env";
+import { AppError } from "../../utils/AppError";
+import { createUser, findUserByEmail } from "./auth.repository";
+const SALT_ROUNDS = 10;
+export const signup = async (input) => {
+    const existing = await findUserByEmail(input.email);
+    if (existing) {
+        throw new AppError(409, "Email already registered");
+    }
+    const hashedPassword = await bcrypt.hash(input.password, SALT_ROUNDS);
+    const role = input.role ?? "attendee";
+    try {
+        return await createUser(input.name, input.email, hashedPassword, role);
+    }
+    catch (err) {
+        // Two signups with the same email at the same moment: the database UNIQUE rule catches it
+        if (err.code === "23505") {
+            throw new AppError(409, "Email already registered");
+        }
+        throw err;
+    }
+};
+export const login = async (input) => {
+    const user = await findUserByEmail(input.email);
+    const passwordMatches = user
+        ? await bcrypt.compare(input.password, user.password)
+        : false;
+    if (!user || !passwordMatches) {
+        throw new AppError(401, "Invalid email or password");
+    }
+    const token = jwt.sign({ id: user.id, role: user.role }, env.jwtSecret, {
+        expiresIn: env.jwtExpiresIn,
+    });
+    return {
+        token,
+        user: {
+            id: user.id,
+            name: user.name,
+            email: user.email,
+            role: user.role,
+        },
+    };
+};

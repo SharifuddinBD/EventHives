@@ -13,7 +13,7 @@ cp .env.example .env      # then fill in the values
 psql "$DATABASE_URL" -f schema.sql
 npm run dev
 ```
-
+ 
 ## Environment Variables (`.env.example`)
 
 ```env
