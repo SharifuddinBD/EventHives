@@ -37,7 +37,8 @@ export const authenticate = (
   if (!token) {
     throw new AppError(401, "Authentication token is missing");
   }
-
+  
+  //JWT Verification – jwt.verify()
   let decoded: string | jwt.JwtPayload;
   try {
     decoded = jwt.verify(token, env.jwtSecret);

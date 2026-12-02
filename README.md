@@ -3,7 +3,7 @@
 Event and ticket booking backend. Organizers create events, attendees browse and book tickets, and seat counts update automatically. Built with Node.js, TypeScript, Express 5 and PostgreSQL (`pg`, raw SQL).
 
 - **Live URL:** <https://event-hive-phi-beryl.vercel.app/>
-- **Interview video:** <VIDEO_LINK>
+- **Interview video:** <https://drive.google.com/drive/folders/1gUrO-i1gnXrcethy-zOHAomzrtU4wRGc?usp=drive_link>
 
 ## Setup
 

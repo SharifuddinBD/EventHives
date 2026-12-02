@@ -38,7 +38,8 @@ export const login = async (input: LoginInput) => {
     throw new AppError(401, "Invalid email or password");
   }
 
-  const token = jwt.sign({ id: user.id, role: user.role }, env.jwtSecret, {
+  // JWT Generation – jwt.sign()
+  const token = jwt.sign({ id: user.id, role: user.role /*JWT PAYLOAD */ }, env.jwtSecret, {
     expiresIn: env.jwtExpiresIn as jwt.SignOptions["expiresIn"],
   });
 
