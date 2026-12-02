@@ -1,8 +1,10 @@
-import { Router } from "express";
-import { validate } from "../../middleware/validate.middleware";
-import { loginController, signupController } from "./auth.controller";
-import { loginSchema, signupSchema } from "./auth.validation";
-const router = Router();
-router.post("/signup", validate(signupSchema), signupController);
-router.post("/login", validate(loginSchema), loginController);
-export default router;
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const validate_middleware_1 = require("../../middleware/validate.middleware");
+const auth_controller_1 = require("./auth.controller");
+const auth_validation_1 = require("./auth.validation");
+const router = (0, express_1.Router)();
+router.post("/signup", (0, validate_middleware_1.validate)(auth_validation_1.signupSchema), auth_controller_1.signupController);
+router.post("/login", (0, validate_middleware_1.validate)(auth_validation_1.loginSchema), auth_controller_1.loginController);
+exports.default = router;

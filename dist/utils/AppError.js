@@ -1,4 +1,7 @@
-export class AppError extends Error {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.AppError = void 0;
+class AppError extends Error {
     statusCode;
     errors;
     constructor(statusCode, message, errors) {
@@ -7,3 +10,4 @@ export class AppError extends Error {
         this.errors = errors;
     }
 }
+exports.AppError = AppError;

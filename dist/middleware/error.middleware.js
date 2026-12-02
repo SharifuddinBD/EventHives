@@ -1,7 +1,10 @@
-import { AppError } from "../utils/AppError";
-export const errorHandler = (err, req, res, next) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.errorHandler = void 0;
+const AppError_1 = require("../utils/AppError");
+const errorHandler = (err, req, res, next) => {
     // 1. Errors we throw on purpose
-    if (err instanceof AppError) {
+    if (err instanceof AppError_1.AppError) {
         res.status(err.statusCode).json({
             success: false,
             message: err.message,
@@ -26,3 +29,4 @@ export const errorHandler = (err, req, res, next) => {
         message: "Internal server error",
     });
 };
+exports.errorHandler = errorHandler;

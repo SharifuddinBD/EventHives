@@ -5,7 +5,7 @@
     "outDir": "./dist",
 
     // Environment
-    "module": "esnext",
+    "module": "commonjs",
     "target": "esnext",
     "types": ["node"],
     "esModuleInterop": true,

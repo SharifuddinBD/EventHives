@@ -1,5 +1,41 @@
-import * as eventService from "./event.service";
-export const createEventController = async (req, res) => {
+"use strict";
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || (function () {
+    var ownKeys = function(o) {
+        ownKeys = Object.getOwnPropertyNames || function (o) {
+            var ar = [];
+            for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
+            return ar;
+        };
+        return ownKeys(o);
+    };
+    return function (mod) {
+        if (mod && mod.__esModule) return mod;
+        var result = {};
+        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
+        __setModuleDefault(result, mod);
+        return result;
+    };
+})();
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.deleteEventController = exports.updateEventController = exports.getEventByIdController = exports.getAllEventsController = exports.createEventController = void 0;
+const eventService = __importStar(require("./event.service"));
+const createEventController = async (req, res) => {
     const event = await eventService.createEventService(req.body, req.user.id);
     res.status(201).json({
         success: true,
@@ -7,7 +43,8 @@ export const createEventController = async (req, res) => {
         data: event,
     });
 };
-export const getAllEventsController = async (req, res) => {
+exports.createEventController = createEventController;
+const getAllEventsController = async (req, res) => {
     const search = typeof req.query.search === "string" ? req.query.search : undefined;
     const events = await eventService.getAllEventsService(search);
     res.status(200).json({
@@ -16,7 +53,8 @@ export const getAllEventsController = async (req, res) => {
         data: events,
     });
 };
-export const getEventByIdController = async (req, res) => {
+exports.getAllEventsController = getAllEventsController;
+const getEventByIdController = async (req, res) => {
     const event = await eventService.getEventByIdService(Number(req.params.id));
     res.status(200).json({
         success: true,
@@ -24,7 +62,8 @@ export const getEventByIdController = async (req, res) => {
         data: event,
     });
 };
-export const updateEventController = async (req, res) => {
+exports.getEventByIdController = getEventByIdController;
+const updateEventController = async (req, res) => {
     const event = await eventService.updateEventService(Number(req.params.id), req.user.id, req.body);
     res.status(200).json({
         success: true,
@@ -32,7 +71,8 @@ export const updateEventController = async (req, res) => {
         data: event,
     });
 };
-export const deleteEventController = async (req, res) => {
+exports.updateEventController = updateEventController;
+const deleteEventController = async (req, res) => {
     await eventService.deleteEventService(Number(req.params.id), req.user.id);
     res.status(200).json({
         success: true,
@@ -40,3 +80,4 @@ export const deleteEventController = async (req, res) => {
         data: null,
     });
 };
+exports.deleteEventController = deleteEventController;

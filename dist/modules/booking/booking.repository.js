@@ -1,6 +1,9 @@
-import { pool } from "../../config/db";
-export const createBookingWithSeatUpdate = async (eventId, attendeeId, tickets) => {
-    const client = await pool.connect();
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.cancelBookingWithSeatRestore = exports.findBookingById = exports.findBookingsByAttendee = exports.createBookingWithSeatUpdate = void 0;
+const db_1 = require("../../config/db");
+const createBookingWithSeatUpdate = async (eventId, attendeeId, tickets) => {
+    const client = await db_1.pool.connect();
     try {
         await client.query("BEGIN");
         const seatUpdate = await client.query(`UPDATE events
@@ -25,8 +28,9 @@ export const createBookingWithSeatUpdate = async (eventId, attendeeId, tickets) 
         client.release();
     }
 };
-export const findBookingsByAttendee = async (attendeeId) => {
-    const result = await pool.query(`SELECT b.id, b.tickets_booked, b.total_price, b.status, b.created_at,
+exports.createBookingWithSeatUpdate = createBookingWithSeatUpdate;
+const findBookingsByAttendee = async (attendeeId) => {
+    const result = await db_1.pool.query(`SELECT b.id, b.tickets_booked, b.total_price, b.status, b.created_at,
             e.id AS event_id, e.title AS event_title,
             e.date AS event_date, e.location AS event_location
      FROM bookings b
@@ -47,15 +51,17 @@ export const findBookingsByAttendee = async (attendeeId) => {
         created_at: row.created_at,
     }));
 };
-export const findBookingById = async (id) => {
-    const result = await pool.query(`SELECT b.*, e.date AS event_date
+exports.findBookingsByAttendee = findBookingsByAttendee;
+const findBookingById = async (id) => {
+    const result = await db_1.pool.query(`SELECT b.*, e.date AS event_date
      FROM bookings b
      JOIN events e ON e.id = b.event_id
      WHERE b.id = $1`, [id]);
     return result.rows[0] ?? null;
 };
-export const cancelBookingWithSeatRestore = async (bookingId) => {
-    const client = await pool.connect();
+exports.findBookingById = findBookingById;
+const cancelBookingWithSeatRestore = async (bookingId) => {
+    const client = await db_1.pool.connect();
     try {
         await client.query("BEGIN");
         const cancelled = await client.query(`UPDATE bookings
@@ -81,3 +87,4 @@ export const cancelBookingWithSeatRestore = async (bookingId) => {
         client.release();
     }
 };
+exports.cancelBookingWithSeatRestore = cancelBookingWithSeatRestore;

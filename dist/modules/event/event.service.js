@@ -1,48 +1,56 @@
-import { AppError } from "../../utils/AppError";
-import { createEvent, deleteEventById, findAllEvents, findEventById, findEventWithOrganizer, getSoldTickets, updateEventById, } from "./event.repository";
-export const createEventService = async (input, organizerId) => {
-    return createEvent(input, organizerId);
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.deleteEventService = exports.updateEventService = exports.getEventByIdService = exports.getAllEventsService = exports.createEventService = void 0;
+const AppError_1 = require("../../utils/AppError");
+const event_repository_1 = require("./event.repository");
+const createEventService = async (input, organizerId) => {
+    return (0, event_repository_1.createEvent)(input, organizerId);
 };
-export const getAllEventsService = async (search) => {
-    return findAllEvents(search);
+exports.createEventService = createEventService;
+const getAllEventsService = async (search) => {
+    return (0, event_repository_1.findAllEvents)(search);
 };
-export const getEventByIdService = async (id) => {
-    const event = await findEventWithOrganizer(id);
+exports.getAllEventsService = getAllEventsService;
+const getEventByIdService = async (id) => {
+    const event = await (0, event_repository_1.findEventWithOrganizer)(id);
     if (!event) {
-        throw new AppError(404, "Event not found");
+        throw new AppError_1.AppError(404, "Event not found");
     }
     return event;
 };
-export const updateEventService = async (id, userId, input) => {
-    const event = await findEventById(id);
+exports.getEventByIdService = getEventByIdService;
+const updateEventService = async (id, userId, input) => {
+    const event = await (0, event_repository_1.findEventById)(id);
     if (!event) {
-        throw new AppError(404, "Event not found");
+        throw new AppError_1.AppError(404, "Event not found");
     }
     if (event.organizer_id !== userId) {
-        throw new AppError(403, "You can only update your own events");
+        throw new AppError_1.AppError(403, "You can only update your own events");
     }
     const fields = { ...input };
     if (input.total_seats !== undefined) {
-        const sold = await getSoldTickets(id);
+        const sold = await (0, event_repository_1.getSoldTickets)(id);
         const availableSeats = input.total_seats - sold;
         if (availableSeats < 0) {
-            throw new AppError(400, "Total seats cannot be lower than the tickets already sold");
+            throw new AppError_1.AppError(400, "Total seats cannot be lower than the tickets already sold");
         }
         fields.available_seats = availableSeats;
     }
-    return updateEventById(id, fields);
+    return (0, event_repository_1.updateEventById)(id, fields);
 };
-export const deleteEventService = async (id, userId) => {
-    const event = await findEventById(id);
+exports.updateEventService = updateEventService;
+const deleteEventService = async (id, userId) => {
+    const event = await (0, event_repository_1.findEventById)(id);
     if (!event) {
-        throw new AppError(404, "Event not found");
+        throw new AppError_1.AppError(404, "Event not found");
     }
     if (event.organizer_id !== userId) {
-        throw new AppError(403, "You can only delete your own events");
+        throw new AppError_1.AppError(403, "You can only delete your own events");
     }
-    const sold = await getSoldTickets(id);
+    const sold = await (0, event_repository_1.getSoldTickets)(id);
     if (sold > 0) {
-        throw new AppError(400, "Cannot delete an event that has confirmed bookings");
+        throw new AppError_1.AppError(400, "Cannot delete an event that has confirmed bookings");
     }
-    await deleteEventById(id);
+    await (0, event_repository_1.deleteEventById)(id);
 };
+exports.deleteEventService = deleteEventService;
