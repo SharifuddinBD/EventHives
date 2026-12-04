@@ -17,10 +17,10 @@ npm run dev
 ## Environment Variables (`.env.example`)
 
 ```env
-PORT=3000
-DATABASE_URL=postgresql://user:password@host:5432/dbname?sslmode=require
-JWT_SECRET=your_jwt_secret_here
-JWT_EXPIRES_IN=7d
+PORT = 
+DATABASE_URL=
+JWT_SECRET=
+JWT_EXPIRES_IN=
 ```
 
 ## API Endpoints
